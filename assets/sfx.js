@@ -29,6 +29,10 @@
     off:function(){tone(660,.07,'triangle',.12);tone(440,.1,'triangle',.1,0,.07)},
     success:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.16,'triangle',.13,0,i*.08)})},
     error:function(){tone(220,.18,'sawtooth',.08,-60);tone(180,.2,'sawtooth',.07,-50,.1)},
+    scroll:function(up){tone(up?760:980,.022,'sine',.032)},
+    reveal:function(){tone(420,.16,'sine',.045,260);tone(840,.1,'triangle',.02,0,.04)},
+    count:function(){tone(1500+Math.random()*500,.016,'square',.014)},
+    type:function(){tone(820+Math.random()*260,.014,'sine',.035)},
     hello:function(){tone(784,.12,'sine',.1);tone(1175,.2,'sine',.1,0,.1)}
   };
   var H={click:8,toggle:12,success:[18,40,18],error:[40,30,40],tick:4};
@@ -55,6 +59,32 @@
     if(t.type==='submit')return;
     play('click');
   });
+
+
+  /* scroll ticks: one soft tick per ~130px travelled */
+  var sy=window.scrollY,acc=0,ls=0;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY,d=y-sy;sy=y;if(!on||root.classList.contains('pre'))return;
+    acc+=Math.abs(d);var n=performance.now();
+    if(acc>=130&&n-ls>70){acc=0;ls=n;S.scroll(d<0)}
+  },{passive:true});
+
+  /* reveals: a soft sweep when a block fades in (.rv gets .in) */
+  var seen=typeof WeakSet==='function'?new WeakSet():null,lr=0;
+  if(window.MutationObserver&&seen)new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){var t=ms[i].target;
+      if(t.nodeType===1&&t.classList.contains('in')&&!seen.has(t)){seen.add(t);
+        var n=performance.now();if(on&&!root.classList.contains('pre')&&n-lr>140){lr=n;S.reveal()}}}
+  }).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});
+
+  /* numbers counting up and text being typed */
+  var lc=0,lt2=0;
+  function watch(sel,fn,gap,ref){
+    var els=document.querySelectorAll(sel);if(!window.MutationObserver)return;
+    for(var i=0;i<els.length;i++)new MutationObserver(function(){var n=performance.now();if(!on||n-ref.t<gap)return;ref.t=n;fn()}).observe(els[i],{childList:true,characterData:true,subtree:true});
+  }
+  watch('[data-count],[data-n]',S.count,55,{t:0});
+  watch('#qtxt',S.type,45,{t:0});
 
   /* speaker toggle, injected into the nav */
   var r=document.querySelector('.nav-r'),th=document.getElementById('theme');

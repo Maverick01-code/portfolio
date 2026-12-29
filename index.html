@@ -670,10 +670,11 @@ var MORE=[
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending...';
     var fallback=function(){
       var g='https://mail.google.com/mail/?view=cm&fs=1&to='+q(addr)+'&su='+q('Message from '+name)+'&body='+q(msg+'\n\n'+name+' ('+email+')');
-      st.innerHTML='Could not send from here. <a href="'+g+'" target="_blank" rel="noopener">Open it in Gmail instead</a>.';fire('error');btn.disabled=false};
-    fetch('https://formsubmit.co/ajax/'+q(addr),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      st.innerHTML='The message service is not responding. <a href="'+g+'" target="_blank" rel="noopener">Open it in Gmail instead</a>.';fire('error');btn.disabled=false};
+    var ac=new AbortController(),to=setTimeout(function(){ac.abort()},10000);
+    fetch('https://formsubmit.co/ajax/'+q(addr),{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({name:name,email:email,message:msg,_subject:'Portfolio message from '+name,_replyto:email,_template:'table',_captcha:'false'})})
-    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(r){clearTimeout(to);return r.json().then(function(j){return{ok:r.ok,j:j}})})
     .then(function(x){if(x.ok&&String(x.j.success)==='true'){st.textContent='Sent. Thank you, I will reply soon.';f.reset();fire('success');btn.disabled=false}else fallback()})
     .catch(fallback);
   });
