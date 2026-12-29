@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F1EEE6">
 <title>Sai Krishna Sundarrajan | AI/ML, Digital Twins, Websites</title>
 <script>(function(){var d=document.documentElement;try{if(!sessionStorage.getItem("seen")&&!location.hash){d.classList.add("pre");setTimeout(function(){d.classList.remove("pre")},9000)}}catch(e){}})();</script>
-<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.dataset.theme=t})();</script>
 <meta name="description" content="Sai Krishna Sundarrajan: M.Tech (Integrated) AI student building AI/ML systems, digital twins and websites for real users. First-author multimodal emotion recognition, gaze-based autism screening, robotics. Seeking an AI/ML, digital twin or web development internship.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161A'/%3E%3Crect x='8' y='9' width='4.5' height='9' rx='2.2' fill='%238E7CFF'/%3E%3Crect x='19.5' y='9' width='4.5' height='9' rx='2.2' fill='%238E7CFF'/%3E%3Crect x='11' y='22' width='10' height='2.4' rx='1.2' fill='%238E7CFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,20 +19,17 @@
 </head>
 <body>
 <div id="loader" aria-hidden="true">
-  <div class="l-top"><span><span class="l-eye"><i></i><i></i></span>Portfolio 2026</span><span>Chennai, India</span></div>
-  <div class="l-mid">
-    <div class="l-word"><span>Sai Krishna</span></div>
-    <div class="l-word"><span>Sundarrajan</span></div>
-    <div class="l-line"><i></i></div>
-  </div>
-  <div class="l-bot"><span>AI/ML · Digital Twins · Websites</span><span class="l-count">0</span></div>
+  <i class="lid t"></i><i class="lid b"></i>
+  <div class="l-eyes"><b></b><b></b></div>
+  <div class="l-status"><span id="l-msg">waking up</span><span class="l-count">0</span></div>
+  <div class="l-line"><i></i></div>
 </div>
 <div id="bar"></div>
 <div class="cur" id="cur"></div>
 
 <header class="nav" id="nav">
   <div class="pill">
-    <a class="logo" href="#top" aria-label="Sai Krishna Sundarrajan, home"><b aria-hidden="true"></b><span class="nm">Sai Krishna<small>AI/ML · Digital Twins · Web</small></span></a>
+    <a class="logo" href="#top" aria-label="Sai Krishna Sundarrajan, home"><b aria-hidden="true">SK</b>Sai Krishna</a>
     <nav class="links" id="links" aria-label="Main">
       <span class="ind" id="ind"></span>
       <a href="#work">Work</a><a href="#research">Research</a><a href="#lab">Lab</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="about.html">About</a>
@@ -626,7 +623,6 @@ var MORE=[
     root.classList.add('theming');root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
     paintTheme();setTimeout(function(){root.classList.remove('theming')},500);
   });
-  if(mq.addEventListener)mq.addEventListener('change',function(e){var st;try{st=localStorage.getItem('theme')}catch(x){}if(!st){root.dataset.theme=e.matches?'dark':'light';paintTheme()}});
 })();
 </script>
 <script>
@@ -651,20 +647,22 @@ var MORE=[
 })();
 </script>
 <script>
-/* loading screen */
+/* loading screen: eyes wake, look around, blink; eyelids open when ready */
 (function(){var L=document.getElementById('loader'),de=document.documentElement;if(!L)return;
 if(!de.classList.contains('pre')){L.remove();return}
-var bar=L.querySelector('.l-line i'),num=L.querySelector('.l-count'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var MIN=reduce?350:1600,t0=performance.now(),loaded=document.readyState==='complete',fonts=false,p=0,done=false;
+var bar=L.querySelector('.l-line i'),num=L.querySelector('.l-count'),msg=document.getElementById('l-msg'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var STEPS=[[0,'waking up'],[.25,'loading fonts'],[.5,'calibrating gaze'],[.8,'almost there']];
+var MIN=reduce?350:2200,t0=performance.now(),loaded=document.readyState==='complete',fonts=false,p=0,done=false;
 window.addEventListener('load',function(){loaded=true});
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fonts=true},function(){fonts=true});
-function finish(){if(done)return;done=true;bar.style.transform='scaleX(1)';num.textContent='100';
+function finish(){if(done)return;done=true;bar.style.transform='scaleX(1)';num.textContent='100';msg.textContent='hello';
   try{sessionStorage.setItem('seen','1')}catch(e){}
-  setTimeout(function(){L.classList.add('out');setTimeout(function(){de.classList.remove('pre');L.remove()},reduce?320:1000)},180)}
+  setTimeout(function(){L.classList.add('shut');setTimeout(function(){L.classList.add('out');setTimeout(function(){de.classList.remove('pre');L.remove()},reduce?320:1050)},reduce?0:260)},260)}
 function tick(now){if(done)return;var el=now-t0,ok=loaded&&fonts,goal=Math.min(el/MIN,ok?1:.9);
-  p+=(goal-p)*.14;bar.style.transform='scaleX('+p.toFixed(3)+')';num.textContent=Math.round(p*100);
+  p+=(goal-p)*.12;bar.style.transform='scaleX('+p.toFixed(3)+')';num.textContent=Math.round(p*100);
+  for(var i=STEPS.length-1;i>=0;i--){if(p>=STEPS[i][0]){if(msg.textContent!==STEPS[i][1])msg.textContent=STEPS[i][1];break}}
   if(ok&&el>=MIN&&p>.985)finish();else requestAnimationFrame(tick)}
-requestAnimationFrame(tick);setTimeout(finish,6500);
+requestAnimationFrame(tick);setTimeout(finish,7000);
 })();
 </script>
 <script src="assets/circuit.js"></script>

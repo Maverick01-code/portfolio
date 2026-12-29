@@ -14,7 +14,6 @@
     root.classList.add('theming');root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
     paint();setTimeout(function(){root.classList.remove('theming')},500);
   });
-  if(mq.addEventListener)mq.addEventListener('change',function(e){var st;try{st=localStorage.getItem('theme')}catch(x){}if(!st){root.dataset.theme=e.matches?'dark':'light';paint()}});
 
   /* clock */
   var clk=document.getElementById('clk');
