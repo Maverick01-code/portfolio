@@ -6,6 +6,7 @@
 <meta name="generator" content="Built with Claude by Anthropic, together with Sai Krishna Sundarrajan">
 <meta name="theme-color" content="#F1EEE6">
 <title>Sai Krishna Sundarrajan | AI/ML, Digital Twins, Websites</title>
+<script>(function(){var d=document.documentElement;try{if(!sessionStorage.getItem("seen")&&!location.hash){d.classList.add("pre");setTimeout(function(){d.classList.remove("pre")},9000)}}catch(e){}})();</script>
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
 <meta name="description" content="Sai Krishna Sundarrajan: M.Tech (Integrated) AI student building AI/ML systems, digital twins and websites for real users. First-author multimodal emotion recognition, gaze-based autism screening, robotics. Seeking an AI/ML, digital twin or web development internship.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161A'/%3E%3Crect x='8' y='9' width='4.5' height='9' rx='2.2' fill='%238E7CFF'/%3E%3Crect x='19.5' y='9' width='4.5' height='9' rx='2.2' fill='%238E7CFF'/%3E%3Crect x='11' y='22' width='10' height='2.4' rx='1.2' fill='%238E7CFF'/%3E%3C/svg%3E">
@@ -14,14 +15,24 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/project.css">
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
+<div id="loader" aria-hidden="true">
+  <div class="l-top"><span><span class="l-eye"><i></i><i></i></span>Portfolio 2026</span><span>Chennai, India</span></div>
+  <div class="l-mid">
+    <div class="l-word"><span>Sai Krishna</span></div>
+    <div class="l-word"><span>Sundarrajan</span></div>
+    <div class="l-line"><i></i></div>
+  </div>
+  <div class="l-bot"><span>AI/ML · Digital Twins · Websites</span><span class="l-count">0</span></div>
+</div>
 <div id="bar"></div>
 <div class="cur" id="cur"></div>
 
 <header class="nav" id="nav">
   <div class="pill">
-    <a class="logo" href="#top" aria-label="Sai Krishna Sundarrajan, home"><b aria-hidden="true"><i></i><i></i></b>Sai Krishna</a>
+    <a class="logo" href="#top" aria-label="Sai Krishna Sundarrajan, home"><b aria-hidden="true"></b><span class="nm">Sai Krishna<small>AI/ML · Digital Twins · Web</small></span></a>
     <nav class="links" id="links" aria-label="Main">
       <span class="ind" id="ind"></span>
       <a href="#work">Work</a><a href="#research">Research</a><a href="#lab">Lab</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="about.html">About</a>
@@ -37,6 +48,7 @@
 <div class="menu" id="menu">
   <a class="big" style="--i:0" href="#work">Work</a><a class="big" style="--i:1" href="#research">Research</a><a class="big" style="--i:2" href="#lab">Lab</a><a class="big" style="--i:3" href="#skills">Skills</a><a class="big" style="--i:4" href="#contact">Contact</a><a class="big" style="--i:5" href="about.html">About</a>
   <a class="btn ac" href="Sai_Krishna_Sundarrajan_Resume.pdf" download>Download résumé</a>
+<div class="menu-meta"><span>Chennai, India</span><span>AI/ML · Digital Twins · Web</span></div>
 </div>
 
 <main id="top">
@@ -638,6 +650,24 @@ var MORE=[
   });
 })();
 </script>
+<script>
+/* loading screen */
+(function(){var L=document.getElementById('loader'),de=document.documentElement;if(!L)return;
+if(!de.classList.contains('pre')){L.remove();return}
+var bar=L.querySelector('.l-line i'),num=L.querySelector('.l-count'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var MIN=reduce?350:1600,t0=performance.now(),loaded=document.readyState==='complete',fonts=false,p=0,done=false;
+window.addEventListener('load',function(){loaded=true});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fonts=true},function(){fonts=true});
+function finish(){if(done)return;done=true;bar.style.transform='scaleX(1)';num.textContent='100';
+  try{sessionStorage.setItem('seen','1')}catch(e){}
+  setTimeout(function(){L.classList.add('out');setTimeout(function(){de.classList.remove('pre');L.remove()},reduce?320:1000)},180)}
+function tick(now){if(done)return;var el=now-t0,ok=loaded&&fonts,goal=Math.min(el/MIN,ok?1:.9);
+  p+=(goal-p)*.14;bar.style.transform='scaleX('+p.toFixed(3)+')';num.textContent=Math.round(p*100);
+  if(ok&&el>=MIN&&p>.985)finish();else requestAnimationFrame(tick)}
+requestAnimationFrame(tick);setTimeout(finish,6500);
+})();
+</script>
 <script src="assets/circuit.js"></script>
+<script src="assets/nav.js"></script>
 </body>
 </html>
