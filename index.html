@@ -420,16 +420,6 @@
         <button class="cp" type="button" data-copy="saikrishchen001@gmail.com">Copy</button>
       </div>
       <div class="cta"><a class="btn wh" data-mail data-mag href="#">Email me <span class="arr">→</span></a><a class="btn gh" style="color:#fff;border-color:#fff" href="Sai_Krishna_Sundarrajan_Resume.pdf" download data-mag>Download résumé <span class="arr">↓</span></a></div>
-      <form class="cform" id="cform" novalidate>
-        <h3>Or send a message from here</h3>
-        <div class="two">
-          <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
-          <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-        </div>
-        <label>Message<textarea name="message" required maxlength="3000" placeholder="Tell me about the role or project"></textarea></label>
-        <input class="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="row"><button type="submit">Send message</button><span class="st" id="cst" role="status" aria-live="polite"></span></div>
-      </form>
       <div class="g cgrid">
         <div class="col" style="--c:1/span 4"><p class="k t-meta">Phone</p><p class="v">+91 86101 38862</p><button class="cp" type="button" data-copy="+91 86101 38862">Copy</button></div>
         <div class="col" style="--c:5/span 4"><p class="k t-meta">GitHub</p><p class="v"><a href="https://github.com/Maverick01-code" target="_blank" rel="noopener">github.com/Maverick01-code</a></p></div>
@@ -653,34 +643,6 @@ var MORE=[
       if(matchMedia('(pointer:coarse)').matches)return;
       e.preventDefault();window.open(gmail,'_blank','noopener');
     });
-  });
-})();
-</script>
-<script>
-/* Contact form: posts to FormSubmit (free email relay) and delivers to the address shown above.
-   First message ever: FormSubmit emails that address a one-time confirmation link; click it once. If sending fails, a Gmail draft opens instead. */
-(function(){
-  /* Paste a free Web3Forms access key between the quotes to send through Web3Forms (more reliable). Empty = FormSubmit. */
-  var W3KEY='';
-  var f=document.getElementById('cform'),st=document.getElementById('cst'),src=document.querySelector('a.big[data-mail]');if(!f||!src)return;
-  var addr=src.textContent.trim(),q=encodeURIComponent,fire=function(n){document.dispatchEvent(new CustomEvent('sfx',{detail:n}))};
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),msg=(d.get('message')||'').trim();
-    if(d.get('_honey'))return;
-    if(!name||!/^\S+@\S+\.\S+$/.test(email)||msg.length<5){st.textContent='Please add your name, a valid email and a short message.';fire('error');return}
-    var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending...';
-    var fallback=function(){
-      var g='https://mail.google.com/mail/?view=cm&fs=1&to='+q(addr)+'&su='+q('Message from '+name)+'&body='+q(msg+'\n\n'+name+' ('+email+')');
-      st.innerHTML='The message service is not responding. <a href="'+g+'" target="_blank" rel="noopener">Open it in Gmail instead</a>.';fire('error');btn.disabled=false};
-    var ac=new AbortController(),to=setTimeout(function(){ac.abort()},10000),req;
-    if(W3KEY)req=fetch('https://api.web3forms.com/submit',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:W3KEY,name:name,email:email,message:msg,subject:'Portfolio message from '+name,from_name:'Portfolio'})});
-    else req=fetch('https://formsubmit.co/ajax/'+q(addr),{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({name:name,email:email,message:msg,_subject:'Portfolio message from '+name,_replyto:email,_template:'table',_captcha:'false'})});
-    req.then(function(r){clearTimeout(to);return r.json().then(function(j){return{ok:r.ok,j:j}})})
-    .then(function(x){if(x.ok&&String(x.j.success)==='true'){st.textContent='Sent. Thank you, I will reply soon.';f.reset();fire('success');btn.disabled=false}else fallback()})
-    .catch(fallback);
   });
 })();
 </script>
