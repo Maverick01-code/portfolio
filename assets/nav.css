@@ -49,3 +49,26 @@ html.pre .hf{animation-play-state:paused}
 #loader .l-line{position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:rgba(241,238,230,.14);transition:opacity .25s}
 #loader .l-line i{display:block;height:100%;width:100%;background:var(--accent-hi);transform-origin:0 50%;transform:scaleX(0)}
 @media(prefers-reduced-motion:reduce){#loader .lid{transition:opacity .3s}#loader.out .lid.t,#loader.out .lid.b{transform:none;opacity:0}#loader .l-eyes,#loader .l-eyes b{animation:none}#loader .l-eyes b{transform:none}}
+
+/* ===== sound toggle ===== */
+.sfx .x{display:none}
+html.sfx-off .sfx .w{display:none}
+html.sfx-off .sfx .x{display:block}
+.sfx svg{width:18px;height:18px}
+
+/* ===== contact form ===== */
+.cform{margin-top:clamp(28px,4.5vw,52px);padding-top:clamp(22px,3vw,34px);border-top:2px solid rgba(255,255,255,.4);display:grid;gap:14px;max-width:760px}
+.cform h3{font:700 var(--s2)/1.1 var(--display);letter-spacing:-.03em;margin:0;color:#fff}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:grid;gap:6px;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.cform input,.cform textarea{font:500 16px var(--sans);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:13px 15px;width:100%;outline:0;transition:box-shadow .2s,transform .2s}
+.cform textarea{min-height:130px;resize:vertical}
+.cform input:focus,.cform textarea:focus{box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.cform .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.cform .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cform button[type=submit]{font:700 15px var(--sans);cursor:pointer;background:#fff;color:var(--accent);border:2px solid var(--ink);border-radius:999px;padding:13px 24px;transition:box-shadow .2s,transform .2s}
+.cform button[type=submit]:hover{box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.cform button[disabled]{opacity:.6;cursor:wait}
+.cform .st{font:500 14px var(--sans);min-height:1.3em;color:#fff}
+.cform .st a{color:#fff}
+@media(max-width:640px){.cform .two{grid-template-columns:1fr}}

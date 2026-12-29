@@ -420,6 +420,16 @@
         <button class="cp" type="button" data-copy="saikrishchen001@gmail.com">Copy</button>
       </div>
       <div class="cta"><a class="btn wh" data-mail data-mag href="#">Email me <span class="arr">→</span></a><a class="btn gh" style="color:#fff;border-color:#fff" href="Sai_Krishna_Sundarrajan_Resume.pdf" download data-mag>Download résumé <span class="arr">↓</span></a></div>
+      <form class="cform" id="cform" novalidate>
+        <h3>Or send a message from here</h3>
+        <div class="two">
+          <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        </div>
+        <label>Message<textarea name="message" required maxlength="3000" placeholder="Tell me about the role or project"></textarea></label>
+        <input class="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row"><button type="submit">Send message</button><span class="st" id="cst" role="status" aria-live="polite"></span></div>
+      </form>
       <div class="g cgrid">
         <div class="col" style="--c:1/span 4"><p class="k t-meta">Phone</p><p class="v">+91 86101 38862</p><button class="cp" type="button" data-copy="+91 86101 38862">Copy</button></div>
         <div class="col" style="--c:5/span 4"><p class="k t-meta">GitHub</p><p class="v"><a href="https://github.com/Maverick01-code" target="_blank" rel="noopener">github.com/Maverick01-code</a></p></div>
@@ -647,6 +657,29 @@ var MORE=[
 })();
 </script>
 <script>
+/* Contact form: posts to FormSubmit (free email relay) and delivers to the address shown above.
+   First message ever: FormSubmit emails that address a one-time confirmation link; click it once. If sending fails, a Gmail draft opens instead. */
+(function(){
+  var f=document.getElementById('cform'),st=document.getElementById('cst'),src=document.querySelector('a.big[data-mail]');if(!f||!src)return;
+  var addr=src.textContent.trim(),q=encodeURIComponent,fire=function(n){document.dispatchEvent(new CustomEvent('sfx',{detail:n}))};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),msg=(d.get('message')||'').trim();
+    if(d.get('_honey'))return;
+    if(!name||!/^\S+@\S+\.\S+$/.test(email)||msg.length<5){st.textContent='Please add your name, a valid email and a short message.';fire('error');return}
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending...';
+    var fallback=function(){
+      var g='https://mail.google.com/mail/?view=cm&fs=1&to='+q(addr)+'&su='+q('Message from '+name)+'&body='+q(msg+'\n\n'+name+' ('+email+')');
+      st.innerHTML='Could not send from here. <a href="'+g+'" target="_blank" rel="noopener">Open it in Gmail instead</a>.';fire('error');btn.disabled=false};
+    fetch('https://formsubmit.co/ajax/'+q(addr),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name:name,email:email,message:msg,_subject:'Portfolio message from '+name,_replyto:email,_template:'table',_captcha:'false'})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(x){if(x.ok&&String(x.j.success)==='true'){st.textContent='Sent. Thank you, I will reply soon.';f.reset();fire('success');btn.disabled=false}else fallback()})
+    .catch(fallback);
+  });
+})();
+</script>
+<script>
 /* loading screen: eyes wake, look around, blink; eyelids open when ready */
 (function(){var L=document.getElementById('loader'),de=document.documentElement;if(!L)return;
 if(!de.classList.contains('pre')){L.remove();return}
@@ -657,7 +690,7 @@ window.addEventListener('load',function(){loaded=true});
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fonts=true},function(){fonts=true});
 function finish(){if(done)return;done=true;bar.style.transform='scaleX(1)';num.textContent='100';msg.textContent='hello';
   try{sessionStorage.setItem('seen','1')}catch(e){}
-  setTimeout(function(){L.classList.add('shut');setTimeout(function(){L.classList.add('out');setTimeout(function(){de.classList.remove('pre');L.remove()},reduce?320:1050)},reduce?0:260)},260)}
+  document.dispatchEvent(new CustomEvent('sfx',{detail:'hello'}));setTimeout(function(){L.classList.add('shut');setTimeout(function(){L.classList.add('out');setTimeout(function(){de.classList.remove('pre');L.remove()},reduce?320:1050)},reduce?0:260)},260)}
 function tick(now){if(done)return;var el=now-t0,ok=loaded&&fonts,goal=Math.min(el/MIN,ok?1:.9);
   p+=(goal-p)*.12;bar.style.transform='scaleX('+p.toFixed(3)+')';num.textContent=Math.round(p*100);
   for(var i=STEPS.length-1;i>=0;i--){if(p>=STEPS[i][0]){if(msg.textContent!==STEPS[i][1])msg.textContent=STEPS[i][1];break}}
@@ -667,5 +700,6 @@ requestAnimationFrame(tick);setTimeout(finish,7000);
 </script>
 <script src="assets/circuit.js"></script>
 <script src="assets/nav.js"></script>
+<script src="assets/sfx.js"></script>
 </body>
 </html>
