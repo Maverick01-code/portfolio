@@ -191,3 +191,6 @@
 .stage{align-self:start;height:auto}
 figure.stage>figcaption{position:absolute;left:12px;bottom:12px;right:auto;margin:0;width:max-content;max-width:calc(100% - 24px)}
 .stage:has(video){padding:0!important}
+
+.shots.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.shots.s3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
