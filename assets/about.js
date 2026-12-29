@@ -59,8 +59,8 @@
     ['ROBORUSH','Event platform','Website, registration and the event-day dashboard for RoboRush AI 2026, the AutonoX Racing League.','projects/roborush.html'],
     ['ĀśuVāṇī','Android · SIH 2026 internal round','Two phones talk with no internet: speech becomes text on one and is spoken on the other. I led a team of six.','projects/asuvani.html'],
     ['Chennai Radar','Live data · Solo build','A live flight radar for the lab wall, with smooth dead-reckoned motion and a Jetson Nano kiosk that boots straight to it.','projects/flightradar.html'],
-    ['Vellum','Android · Kotlin','A Kotlin and Jetpack Compose Android app.','projects/vellum.html'],
-    ['Auren','Android · Expense tracking','An expense-tracking Android app.','projects/auren.html']
+    ['Vellum','Android · Kotlin','A task and exam manager that keeps exams, assignments and to-dos in one calm place. Kotlin, Jetpack Compose and Material 3, with a near-black palette, one accent and a serif display face.','projects/vellum.html'],
+    ['Auren','Android · Expense tracking','An expense tracker that logs transactions from bank SMS alerts automatically, and tracks cash separately in its own wallet. Data stays local on the phone.','projects/auren.html']
   ],ac=$('#acc');
   ac.innerHTML=PR.map(function(p,i){return '<div class="ai"><button type="button" aria-expanded="false" aria-controls="ap'+i+'"><span class="n">'+('0'+(i+1)).slice(-2)+'</span><span class="t">'+p[0]+'</span><span class="k">'+p[1]+'</span><span class="pl" aria-hidden="true"></span></button><div class="ap" id="ap'+i+'"><div><p>'+p[2]+'</p><a class="case" href="'+p[3]+'">Full case study <span aria-hidden="true">→</span></a></div></div></div>'}).join('');
   $$('.ai button',ac).forEach(function(b){b.addEventListener('click',function(){var it=b.parentNode,open=it.classList.contains('open');$$('.ai.open',ac).forEach(function(o){o.classList.remove('open');$('button',o).setAttribute('aria-expanded','false')});if(!open){it.classList.add('open');b.setAttribute('aria-expanded','true');sfx('open')}else sfx('shut')})});
